@@ -3,7 +3,10 @@ import os
 import gradio as gr
 import requests
 
-API_URL = os.environ.get("API_URL")
+API_URL = os.environ.get(
+    "API_URL",
+    "https://ai-resume-analyzer-wx0c.onrender.com/api/analyze_resume",
+)
 
 
 def analyze_resume(resume: str, job_description: str) -> str:
@@ -11,8 +14,6 @@ def analyze_resume(resume: str, job_description: str) -> str:
         return "Please enter your resume text."
     if not job_description or not job_description.strip():
         return "Please enter a job description."
-    if not API_URL:
-        return "API_URL is not set. Set it to your deployed /api/analyze_resume URL."
 
     try:
         response = requests.post(
