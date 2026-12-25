@@ -8,7 +8,8 @@
 - analyzer.py reads GROQ_API_KEY from the environment. The key is stored in Render's environment settings and is not in this repository.
 - The Gradio client is in frontend/app.py. Its default API_URL points to the deployed Render endpoint.
 - Live checks passed: Swagger /docs loaded; a valid request returned HTTP 200 with an AI analysis; a request missing job_description returned HTTP 422.
-- The Gradio client successfully sent a request to the live backend and received an analysis.
+- The local Gradio page opened at http://127.0.0.1:7860 and displayed both input fields.
+- A synthetic resume and job description produced an analysis with matched skills, missing skills, a match score, and resume suggestions.
 - .env is ignored by Git and is not tracked.
 
 ## Run the Gradio frontend locally
@@ -50,7 +51,7 @@ A free Render service can spin down while idle, so the first request after inact
 | pydantic appeared twice in requirements | Removed the duplicate entry. |
 | PowerShell could not print a Unicode character from a successful AI response | The request succeeded; the terminal encoding could not display one character. Printed an ASCII-safe excerpt to verify it. |
 | py_compile could not create __pycache__ | The folder had a permission issue. Checked Python syntax with ast.parse instead. |
-| Shell Git staging could not create .git/index.lock | The project Git metadata denied shell writes. Published the authorized final update through GitHub's editor. |
+| Shell Git staging could not create .git/index.lock | The project Git metadata denied shell writes. Published the authorized final updates through GitHub's editor. |
 | Vercel did not create a production deployment | Switched to Render, which detected and deployed the Python service from GitHub. |
 | A Groq key was exposed during setup | Revoked it and replaced it. The replacement is held only in Render's environment settings. |
 
@@ -60,4 +61,4 @@ Gradio collects the resume and job-description text and sends a JSON POST reques
 
 ## Completion status
 
-The backend deployment, public API checks, and Gradio-to-backend request are verified. The remaining step is to run the Gradio UI locally and try it with sample text.
+Lecture 7 is complete: the backend is deployed, the public API passed valid and invalid request checks, and the local Gradio app returned an analysis through the deployed backend. The Gradio interface runs locally; the backend has the public URL.
