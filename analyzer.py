@@ -16,7 +16,7 @@ def analyze_resume(resume,job_description):
                   Resume: {resume}
                   job_description: {job_description}
                   """
-    print(user_message)
+
 
     r=requests.post(
         "https://api.groq.com/openai/v1/chat/completions",

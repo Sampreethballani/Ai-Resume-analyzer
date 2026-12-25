@@ -13,7 +13,7 @@ class ResumeRequest(BaseModel):
     job_description:str
 
 
-@app.post("/analyze_resume")
+@app.post("/api/analyze_resume")
 
 def analyze_resume_api(data:ResumeRequest):
     result = analyze_resume(data.resume,data.job_description)
